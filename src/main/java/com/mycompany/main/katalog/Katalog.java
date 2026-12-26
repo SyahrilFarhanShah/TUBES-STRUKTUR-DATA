@@ -8,7 +8,7 @@ import com.mycompany.main.model.NodeKatalog;
 
 /**
  *
- * @author syahrilfarhan
+ * @author Bahay
  */
 public class Katalog {
     public static NodeKatalog insertKatalog(NodeKatalog rootKatalog, int idLagu){
