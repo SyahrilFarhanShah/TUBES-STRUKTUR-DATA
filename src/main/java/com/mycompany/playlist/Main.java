@@ -4,13 +4,15 @@
 
 package com.mycompany.playlist;
 
+import com.mycompany.playlist.Menu.Menu;
+
 /**
  *
- * @author syahrilfarhan
+ * @author victus
  */
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        Menu.jalankanMenu();
     }
 }
