@@ -2,9 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  */
 
-package com.mycompany.playlist;
+package com.mycompany.main;
 
-import com.mycompany.playlist.Menu.Menu;
+import com.mycompany.main.tampilan.Menu;
 
 /**
  *
