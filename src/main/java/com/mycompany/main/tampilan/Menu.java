@@ -39,6 +39,29 @@ public class Menu {
     return hasil;
   }
 
+  // fungsinya buat nunjukin daftar lagu ketika diminta untuk menginput id lagu.
+  public static void showDaftarLagu(NodeLagu headLagu) {
+    System.out.println("\n===== DAFTAR LAGU =====");
+
+    if (headLagu == null) {
+        System.out.println("Belum ada lagu.");
+        return;
+    }
+
+    System.out.printf("%-8s %-20s %-15s%n", "ID", "Judul", "Penyanyi");
+
+    NodeLagu bantu = headLagu;
+
+    while (bantu != null) {
+        System.out.printf("%-8d %-20s %-15s%n",
+                bantu.idLagu, bantu.judul, bantu.penyanyi);
+
+        bantu = bantu.next;
+    }
+
+    System.out.println("========================");
+}
+
   /* I.S.: -   F.S.: mengembalikan satu baris teks dari keyboard */
   public static String bacaTeks(Scanner input, String pesan) {
     System.out.print(pesan);
@@ -116,6 +139,7 @@ public class Menu {
 
       } else if (pilihan == 3) {                  // tambah relasi (insert sorted)
         String username = bacaTeks(input, "Username : ");
+        showDaftarLagu(headLagu);
         int idLagu = bacaInt(input, "ID lagu  : ");
         showHasilRelasi(ListRelasi.tambahRelasi(headPengguna, headLagu, username, idLagu));
 
@@ -129,6 +153,7 @@ public class Menu {
         }
 
       } else if (pilihan == 5) {                  // hapus lagu + relasinya (urutan penting)
+        showDaftarLagu(headLagu);
         int idLagu = bacaInt(input, "ID lagu yang dihapus: ");
         if (ListLagu.searchLagu(headLagu, idLagu) == null) {
           System.out.println("Lagu tidak ditemukan.");
@@ -141,6 +166,7 @@ public class Menu {
 
       } else if (pilihan == 6) {                  // hapus satu relasi
         String username = bacaTeks(input, "Username : ");
+        showDaftarLagu(headLagu);
         int idLagu = bacaInt(input, "ID lagu  : ");
         NodePengguna targetPengguna = ListPengguna.searchPengguna(headPengguna, username);
         if (targetPengguna == null) {
@@ -162,6 +188,7 @@ public class Menu {
         }
 
       } else if (pilihan == 8) {                  // cari lagu
+        showDaftarLagu(headLagu);
         int idLagu = bacaInt(input, "ID lagu : ");
         NodeLagu targetLagu = ListLagu.searchLagu(headLagu, idLagu);
         if (targetLagu == null) {
@@ -172,6 +199,7 @@ public class Menu {
 
       } else if (pilihan == 9) {                  // cek apakah pengguna dan lagu berelasi
         String username = bacaTeks(input, "Username : ");
+        showDaftarLagu(headLagu);
         int idLagu = bacaInt(input, "ID lagu  : ");
         NodePengguna targetPengguna = ListPengguna.searchPengguna(headPengguna, username);
         if (targetPengguna == null) {
@@ -206,6 +234,7 @@ public class Menu {
         }
 
       } else if (pilihan == 14) {                 // jumlah pengguna dari lagu
+        showDaftarLagu(headLagu);
         int idLagu = bacaInt(input, "ID lagu : ");
         if (ListLagu.searchLagu(headLagu, idLagu) == null) {
           System.out.println("Lagu tidak ditemukan.");
@@ -214,6 +243,7 @@ public class Menu {
         }
 
       } else if (pilihan == 15) {                 // putar lagu (BST)
+        showDaftarLagu(headLagu);
         int idLagu = bacaInt(input, "ID lagu yang diputar: ");
         int jumlahDiputar = FiturKhusus.putarLagu(rootKatalog, idLagu);
         if (jumlahDiputar == -1) {
