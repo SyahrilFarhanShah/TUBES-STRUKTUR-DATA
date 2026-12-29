@@ -75,8 +75,25 @@ public class Menu {
         if (ListPengguna.searchPengguna(headPengguna, username) != null) {
           System.out.println("Username sudah dipakai.");
         } else {
-          String nama = bacaTeks(input, "Nama     : ");
-          String tipeAkun = bacaTeks(input, "Tipe akun (Free/Premium): ");
+        String nama = bacaTeks(input, "Nama     : ");
+        System.out.println("Tipe Akun:");
+        System.out.println("1. Free");
+        System.out.println("2. Premium");
+
+        int pilihanAkun;
+        String tipeAkun = "";
+
+        do {
+          pilihanAkun = bacaInt(input, "Pilih tipe akun: ");
+
+        if (pilihanAkun == 1) {
+            tipeAkun = "Free";
+        } else if (pilihanAkun == 2) {
+            tipeAkun = "Premium";
+        } else {
+            System.out.println("Pilihan tidak tersedia. Silakan pilih 1 atau 2.");
+        }
+          } while (pilihanAkun != 1 && pilihanAkun != 2);
           NodePengguna newPengguna = new NodePengguna(username, nama, tipeAkun);
           headPengguna = ListPengguna.insertLastPengguna(headPengguna, newPengguna);
           System.out.println("Pengguna ditambahkan.");
