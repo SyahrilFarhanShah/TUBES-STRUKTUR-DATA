@@ -6,19 +6,21 @@ package com.mycompany.main.model;
 
 /**
  *
- * @author syahrilfarhan
+ * @author Bahay
  */
-//catatan untuk lagu (buku catatan putar lagu)
 public class NodeKatalog {
     public int idLagu;
     public int jumlahDiputar;
     public NodeKatalog left;
     public NodeKatalog right;
 
+    /* I.S.: -
+       F.S.: objek NodeKatalog terbentuk dengan idLagu sesuai parameter,
+             jumlahDiputar = 0, serta left dan right bernilai null */
     public NodeKatalog(int idLagu) {
         this.idLagu = idLagu;
-        this.jumlahDiputar =0;
+        this.jumlahDiputar = 0;
         this.left = null;
         this.right = null;
-    }   
+    }
 }

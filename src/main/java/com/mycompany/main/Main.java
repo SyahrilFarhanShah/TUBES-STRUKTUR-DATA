@@ -8,10 +8,12 @@ import com.mycompany.main.tampilan.Menu;
 
 /**
  *
- * @author victus
+ * @author Bahay
  */
 public class Main {
 
+    /* I.S.: program belum berjalan
+       F.S.: menu utama aplikasi Playlist Layanan Streaming Musik dijalankan hingga selesai */
     public static void main(String[] args) {
         Menu.jalankanMenu();
     }

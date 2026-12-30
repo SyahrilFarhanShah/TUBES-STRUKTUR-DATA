@@ -8,16 +8,20 @@ import com.mycompany.main.model.NodeLagu;
 
 /**
  *
- * @author syahrilfarhan
+ * @author Bahay
  */
 public class ListLagu {
 
+    /* I.S.: headLagu boleh kosong; newLagu sudah teralokasi
+       F.S.: newLagu disisipkan di awal list (insert first), mengembalikan headLagu terbaru */
     public static NodeLagu insertFirstLagu(NodeLagu headLagu, NodeLagu newLagu) {
         newLagu.next = headLagu;
         headLagu = newLagu;
         return headLagu;
     }
 
+    /* I.S.: headLagu boleh kosong
+       F.S.: mengembalikan node lagu dengan idLagu yang sesuai, atau null jika tidak ditemukan */
     public static NodeLagu searchLagu(NodeLagu headLagu, int idLagu) {
         NodeLagu currentLagu = headLagu;
         boolean isFound = false;
@@ -31,6 +35,8 @@ public class ListLagu {
         return currentLagu;
     }
 
+    /* I.S.: headLagu boleh kosong
+       F.S.: jika idLagu ditemukan, node lagu dihapus dari list; mengembalikan headLagu terbaru */
     public static NodeLagu deleteLagu(NodeLagu headLagu, int idLagu) {
         NodeLagu currentLagu = headLagu;
         NodeLagu previousLagu = null;
@@ -44,7 +50,7 @@ public class ListLagu {
             }
         }
         if (isFound) {
-            if (isFound) {
+            if (previousLagu == null) {
                 headLagu = currentLagu.next;
             } else {
                 previousLagu.next = currentLagu.next;
@@ -53,5 +59,4 @@ public class ListLagu {
         }
         return headLagu;
     }
-
 }
