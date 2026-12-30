@@ -6,7 +6,7 @@ package com.mycompany.main.model;
 
 /**
  *
- * @author syahrilfarhan
+ * @author Bahay
  */
 public class NodePengguna {
     public String username;
@@ -15,6 +15,9 @@ public class NodePengguna {
     public NodePengguna next;
     public NodeRelasi firstRelasi;
 
+    /* I.S.: -
+       F.S.: objek NodePengguna terbentuk dengan atribut sesuai parameter,
+             next dan firstRelasi bernilai null */
     public NodePengguna(String username, String nama, String tipeAkun) {
         this.username = username;
         this.nama = nama;

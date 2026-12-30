@@ -6,7 +6,7 @@ package com.mycompany.main.model;
 
 /**
  *
- * @author syahrilfarhan
+ * @author Bahay
  */
 public class NodeLagu {
     public int idLagu;
@@ -16,6 +16,8 @@ public class NodeLagu {
     public int durasi;
     public NodeLagu next;
 
+    /* I.S.: -
+       F.S.: objek NodeLagu terbentuk dengan atribut sesuai parameter dan next bernilai null */
     public NodeLagu(int idLagu, String judul, String penyanyi, String genre, int durasi) {
         this.idLagu = idLagu;
         this.judul = judul;

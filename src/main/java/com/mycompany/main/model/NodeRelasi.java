@@ -6,14 +6,16 @@ package com.mycompany.main.model;
 
 /**
  *
- * @author syahrilfarhan
+ * @author Bahay
  */
 public class NodeRelasi {
     public NodeLagu lagu;
     public NodeRelasi next;
 
+    /* I.S.: lagu sudah teralokasi
+       F.S.: objek NodeRelasi terbentuk menunjuk ke lagu dan next bernilai null */
     public NodeRelasi(NodeLagu lagu) {
         this.lagu = lagu;
-        this.next  = null;
+        this.next = null;
     }
 }
